@@ -1,3 +1,4 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 import ListadoEmpleados from './empleados/ListadoEmpleados';
 import Nav from './plantilla/Nav';
@@ -5,8 +6,12 @@ import Nav from './plantilla/Nav';
 function App() {
   return (
     <div className='container'>
-      <Nav/>
-      <ListadoEmpleados/>
+      <BrowserRouter>
+        <Nav/>
+        <Routes>
+          <Route exact path='/' element={<ListadoEmpleados/>}/>
+        </Routes>
+      </BrowserRouter>
     </div>
     
   );
